@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA-1 Model Answers · Python Programming 1BPLC105B | Kiran Mudaraddi</title>
+<style>
+:root{--bg:#f7f9fc;--card:#fff;--ink:#1b2430;--mute:#5b6675;--acc:#2b6cb0;--accbg:#e6f0fb;--code:#f1f4f8;--bd:#d9e0ea;--ok:#2f855a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10151c;--card:#171e28;--ink:#e6ebf2;--mute:#9aa6b6;--acc:#6aa9ee;--accbg:#1c2b3f;--code:#0d1218;--bd:#2a3442;--ok:#68d391}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+header{border-bottom:1px solid var(--bd);padding-bottom:14px;margin-bottom:18px}
+header small{color:var(--acc);font-weight:700;letter-spacing:.08em}
+h1{margin:4px 0 6px;font-size:1.6rem}h2{margin:0 0 6px;font-size:1.2rem}h3{margin:16px 0 6px;font-size:1rem;color:var(--acc)}
+.meta{color:var(--mute);font-size:.92rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+nav a{background:var(--accbg);color:var(--acc);padding:4px 12px;border-radius:999px;text-decoration:none;font-size:.88rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:18px 0}
+.q{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.mk{background:var(--accbg);color:var(--acc);border-radius:8px;padding:2px 10px;font-weight:700;white-space:nowrap;font-size:.88rem}
+.qt{color:var(--mute);font-style:italic;margin:0 0 8px}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;overflow-x:auto;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0}
+.out{border-left:3px solid var(--ok)}.out::before{content:"Output";display:block;color:var(--ok);font:700 11px system-ui;letter-spacing:.06em;margin-bottom:4px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--code);padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{border:1px solid var(--bd);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--accbg)}
+.sch{font-size:.9rem;color:var(--mute)}footer{color:var(--mute);font-size:.85rem;text-align:center;margin-top:30px}a{color:var(--acc)}
+</style></head><body><div class="wrap">
+<header><small>PYTHON PROGRAMMING · 1BPLC105B</small>
+<h1>IA-1 Model Answers (Marks-wise)</h1>
+<div class="meta">Internal Assessment Test 01 · Semester I · CSE (K/L/M/N) · 26/11/2026 · Max. Marks 50 · Prof. Kiran Mudaraddi, BITM</div>
+<nav><a href="#q1">Q1 · 10</a><a href="#q2">Q2 · 5+5</a><a href="#q3">Q3 · 10</a><a href="#q4">Q4 · 10</a><a href="#q5">Q5 · 5+5</a><a href="./">← Learning Hub</a></nav>
+<div class="meta">Study these answers with the notes: Q1–Q2 → Module 1 (topics 3–7, 22–23, 31–32); Q3–Q4 → Module 2 (topics 33–46); Q5 → Module 3. Run every program in the <a href="./#python-runner">Python Runner</a>.</div></header>
+
+<section class="card" id="q1"><div class="q"><h2>Q1. Types of errors and experimental debugging</h2><span class="mk">10 Marks · K2 · CO1</span></div>
+<p class="qt">Explain the different types of errors encountered in Python programming and the process of experimental debugging with suitable examples.</p>
+<p class="sch">Scheme: Syntax error 2 · Runtime error 2 · Semantic error 2 · Experimental debugging 4</p>
+<p>A <b>bug</b> is a mistake in a program; <b>debugging</b> is finding and fixing it. Python programs show three kinds of errors.</p>
+<h3>1. Syntax error (2 M)</h3>
+<p>Grammar rules of Python are broken (missing colon, bracket or quote). Python detects it <b>before</b> running, so nothing executes.</p>
+<pre><code>print("Hello"        # missing closing parenthesis
+if x &gt; 5              # missing colon</code></pre>
+<pre class="out"><code>SyntaxError: '(' was never closed</code></pre>
+<h3>2. Runtime error / exception (2 M)</h3>
+<p>The syntax is correct, but the program fails <b>while running</b> (division by zero, wrong type, undefined name, bad index, invalid conversion).</p>
+<pre><code>a = 10
+b = 0
+print(a / b)
+int("abc")           # ValueError
+print(total)         # NameError (undefined variable)</code></pre>
+<pre class="out"><code>ZeroDivisionError: division by zero</code></pre>
+<h3>3. Semantic (logical) error (2 M)</h3>
+<p>The program runs without any error message but gives a <b>wrong result</b> because the logic is wrong. Python cannot detect it; the programmer must test the output.</p>
+<pre><code>a, b = 10, 20
+avg = a + b / 2      # should be (a + b) / 2
+print("Average:", avg)</code></pre>
+<pre class="out"><code>Average: 20.0        (expected 15.0)</code></pre>
+<table><tr><th>Error</th><th>When found</th><th>Error message?</th></tr>
+<tr><td>Syntax</td><td>Before execution</td><td>Yes</td></tr><tr><td>Runtime</td><td>During execution</td><td>Yes (exception)</td></tr><tr><td>Semantic</td><td>After seeing the output</td><td>No</td></tr></table>
+<h3>4. Experimental debugging (4 M)</h3>
+<p>Debugging is like a scientific experiment: observe, form a <b>hypothesis</b> about the cause, change <b>one small thing</b>, run again and check whether the result supports the hypothesis. Steps: <b>Observe → Hypothesize → Change → Run → Check → Repeat</b> until the output is correct. Tools: <code>print()</code> statements to trace variable values, testing with small inputs, and reading the error message and line number.</p>
+<p><b>Example.</b> Find the average of three numbers.</p>
+<pre><code>def average(a, b, c):
+    return a + b + c / 3
+
+print(average(10, 20, 30))</code></pre>
+<pre class="out"><code>40.0</code></pre>
+<p><b>Observe:</b> expected 20.0 but got 40.0. <b>Hypothesis:</b> <code>/</code> has higher precedence than <code>+</code>, so only <code>c</code> is divided. <b>Change:</b> add parentheses. <b>Run and check:</b></p>
+<pre><code>def average(a, b, c):
+    return (a + b + c) / 3
+
+print(average(10, 20, 30))</code></pre>
+<pre class="out"><code>20.0</code></pre>
+<p>The hypothesis is confirmed and the bug is fixed.</p></section>
+
+<section class="card" id="q2"><div class="q"><h2>Q2. (a) for loop vs while loop</h2><span class="mk">5 Marks · K2 · CO1</span></div>
+<p class="qt">Differentiate between the for loop and the while loop with syntax and examples.</p>
+<p class="sch">Scheme: Syntax + explanation 2 · Examples 2 · Differences 1</p>
+<p><b>for loop</b> (definite iteration): repeats once for every item of a sequence (list, string, <code>range()</code>). The number of repetitions is known in advance. <b>while loop</b> (indefinite iteration): repeats as long as a condition is true; the loop variable must be updated inside the loop, otherwise it becomes an infinite loop.</p>
+<pre><code># Syntax
+for variable in sequence:
+    statements
+
+while condition:
+    statements
+    update_loop_variable</code></pre>
+<pre><code># for: sum of 1 to 5          # while: sum of 1 to 5
+total = 0                     total = 0
+for i in range(1, 6):         i = 1
+    total += i                while i &lt;= 5:
+print("Sum:", total)              total += i
+                                  i += 1
+                              print("Sum:", total)</code></pre>
+<pre class="out"><code>Sum: 15     (both programs)</code></pre>
+<div class="tw"><table><tr><th>Basis</th><th>for loop</th><th>while loop</th></tr>
+<tr><td>Use when</td><td>Number of repetitions or the sequence is known</td><td>Repetition depends on a condition</td></tr>
+<tr><td>Control</td><td>Automatic: moves to the next item</td><td>Manual: programmer updates the variable</td></tr>
+<tr><td>Risk of infinite loop</td><td>Very low</td><td>Yes, if the condition never becomes false</td></tr>
+<tr><td>Typical use</td><td>Traversing lists, strings, tables</td><td>Collatz sequence, digit reversal, input validation</td></tr></table></div></section>
+
+<section class="card"><div class="q"><h2>Q2. (b) Functions with arguments and return values</h2><span class="mk">5 Marks</span></div>
+<p class="qt">Explain functions with arguments and return values, with suitable program.</p>
+<p class="sch">Scheme: Definition, syntax 2 · Arguments (parameter vs argument, default) 1 · Return value 1 · Program + output 1</p>
+<p>A <b>function</b> is a named block of statements that performs a task and can be reused. It is defined with <code>def</code> and executed by calling it.</p>
+<pre><code>def function_name(parameters):
+    statements
+    return value</code></pre>
+<p><b>Parameters</b> are the names in the definition; <b>arguments</b> are the actual values passed in the call (positional, keyword, or default). The <code>return</code> statement sends the result back to the caller (a tuple can return several values). A function without <code>return</code> gives <code>None</code>.</p>
+<pre><code>def calculate(a, b):
+    total = a + b
+    product = a * b
+    return total, product        # returns two values
+
+def power(base, exp=2):          # exp has a default value
+    return base ** exp
+
+s, p = calculate(4, 5)           # positional arguments
+print("Sum =", s)
+print("Product =", p)
+print(power(5))                  # default exp = 2
+print(power(2, 3))
+print(power(exp=4, base=2))      # keyword arguments</code></pre>
+<pre class="out"><code>Sum = 9
+Product = 20
+25
+8
+16</code></pre></section>
+
+<section class="card" id="q3"><div class="q"><h2>Q3. String indexing and slicing</h2><span class="mk">10 Marks · K3 · CO2</span></div>
+<p class="qt">Apply string indexing and slicing techniques in Python to extract specific characters and substrings with suitable examples.</p>
+<p class="sch">Scheme: Indexing (positive and negative) 3 · Slicing syntax and rules 3 · Programs with output 4</p>
+<p>A string is an ordered, <b>immutable</b> sequence of characters. Each character has a position: indexes start at <code>0</code> from the left and at <code>-1</code> from the right.</p>
+<div class="tw"><table><tr><th>Character</th><td>P</td><td>r</td><td>o</td><td>g</td><td>r</td><td>a</td><td>m</td><td>m</td><td>i</td><td>n</td><td>g</td></tr>
+<tr><th>Index</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><th>Negative</th><td>-11</td><td>-10</td><td>-9</td><td>-8</td><td>-7</td><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr></table></div>
+<p><b>Indexing:</b> <code>text[i]</code> gives one character; an index outside the string raises <code>IndexError</code>. <b>Slicing:</b> <code>text[start:stop:step]</code> gives a substring; <code>start</code> is included, <code>stop</code> is excluded, and any part may be omitted (defaults: start = 0, stop = end, step = 1). A negative step moves backwards.</p>
+<pre><code>text = "Programming"
+print(text[0])        # first character
+print(text[-1])       # last character
+print(text[0:6])      # index 0 to 5
+print(text[:3])       # first three characters
+print(text[3:])       # from index 3 to the end
+print(text[-3:])      # last three characters
+print(text[::2])      # every second character
+print(text[2:8:2])    # index 2 to 7, step 2
+print(text[::-1])     # reversed string
+print(len(text))</code></pre>
+<pre class="out"><code>P
+g
+Progra
+Pro
+gramming
+ing
+Pormig
+orm
+gnimmargorP
+11</code></pre>
+<p><b>Program:</b> extract the username and domain from an e-mail address.</p>
+<pre><code>email = "student@bitm.edu.in"
+at = email.find("@")
+print("Username:", email[:at])
+print("Domain  :", email[at + 1:])
+# text[0] = "p"  would raise TypeError, strings are immutable
+text = "p" + text[1:]       # create a new string instead
+print(text)</code></pre>
+<pre class="out"><code>Username: student
+Domain  : bitm.edu.in
+programming</code></pre></section>
+
+<section class="card" id="q4"><div class="q"><h2>Q4. Lists and list operations</h2><span class="mk">10 Marks · K3 · CO2</span></div>
+<p class="qt">Define a list in Python. Write a Python program to create a list and demonstrate the operations insert(), remove(), append(), len(), pop() and clear().</p>
+<p class="sch">Scheme: Definition and features 2 · Method syntax/explanation 3 · Program 3 · Output 2</p>
+<p>A <b>list</b> is an ordered, <b>mutable</b> collection of items written in square brackets, separated by commas. It can hold items of different types, allows duplicates, and is accessed by index.</p>
+<div class="tw"><table><tr><th>Operation</th><th>Purpose</th></tr>
+<tr><td><code>append(x)</code></td><td>Adds item <code>x</code> at the end</td></tr>
+<tr><td><code>insert(i, x)</code></td><td>Inserts <code>x</code> at index <code>i</code></td></tr>
+<tr><td><code>remove(x)</code></td><td>Removes the first occurrence of value <code>x</code> (ValueError if absent)</td></tr>
+<tr><td><code>pop(i)</code></td><td>Removes and returns the item at index <code>i</code> (last item if <code>i</code> is omitted)</td></tr>
+<tr><td><code>len(list)</code></td><td>Returns the number of items</td></tr>
+<tr><td><code>clear()</code></td><td>Removes all items, leaving an empty list</td></tr></table></div>
+<pre><code>fruits = ["apple", "banana", "cherry"]
+print("Original list:", fruits)
+print("Length:", len(fruits))
+
+fruits.append("mango")
+print("After append :", fruits)
+
+fruits.insert(1, "grape")
+print("After insert :", fruits)
+
+fruits.remove("banana")
+print("After remove :", fruits)
+
+last = fruits.pop()
+print("Popped item  :", last)
+print("After pop    :", fruits)
+print("Length now   :", len(fruits))
+
+fruits.clear()
+print("After clear  :", fruits)</code></pre>
+<pre class="out"><code>Original list: ['apple', 'banana', 'cherry']
+Length: 3
+After append : ['apple', 'banana', 'cherry', 'mango']
+After insert : ['apple', 'grape', 'banana', 'cherry', 'mango']
+After remove : ['apple', 'grape', 'cherry', 'mango']
+Popped item  : mango
+After pop    : ['apple', 'grape', 'cherry']
+Length now   : 3
+After clear  : []</code></pre></section>
+
+<section class="card" id="q5"><div class="q"><h2>Q5. (a) Dictionary operations</h2><span class="mk">5 Marks · K3 · CO3</span></div>
+<p class="qt">Demonstrate dictionary operations in Python with a suitable program.</p>
+<p class="sch">Scheme: Definition 1 · Operations in program 3 · Output 1</p>
+<p>A <b>dictionary</b> stores data as <b>key : value</b> pairs inside curly braces. Keys are unique and immutable; values can be of any type. Dictionaries are mutable and keep insertion order.</p>
+<pre><code>student = {"name": "Anu", "usn": "3BR26CS001", "branch": "CSE"}
+print(student)                          # create / display
+print(student["name"])                  # access by key
+student["semester"] = 1                 # add a new pair
+student["name"] = "Anusha"              # update a value
+print(student.get("phone", "Not available"))   # safe access
+removed = student.pop("usn")            # remove a pair
+print("Removed:", removed)
+print("branch" in student)               # membership (keys)
+print(student.keys())
+print(student.values())
+for key, value in student.items():      # traversal
+    print(key, ":", value)
+print("Length:", len(student))
+student.clear()
+print(student)</code></pre>
+<pre class="out"><code>{'name': 'Anu', 'usn': '3BR26CS001', 'branch': 'CSE'}
+Anu
+Not available
+Removed: 3BR26CS001
+True
+dict_keys(['name', 'branch', 'semester'])
+dict_values(['Anusha', 'CSE', 1])
+name : Anusha
+branch : CSE
+semester : 1
+Length: 3
+{}</code></pre></section>
+
+<section class="card"><div class="q"><h2>Q5. (b) NumPy array slicing and masking</h2><span class="mk">5 Marks</span></div>
+<p class="qt">Illustrate NumPy array slicing and masking with a suitable program.</p>
+<p class="sch">Scheme: Slicing explanation 2 · Masking explanation 1 · Program + output 2</p>
+<p><b>Slicing:</b> <code>a[row_slice, col_slice]</code> selects a sub-array using <code>start:stop:step</code> for each dimension. Basic slices are <b>views</b> of the original data. <b>Masking (Boolean indexing):</b> a comparison such as <code>a &gt; 60</code> creates a Boolean array of the same shape; using it as an index returns only the elements where the mask is <code>True</code> (as a 1-D copy).</p>
+<pre><code>import numpy as np
+
+a = np.array([[10,  20,  30,  40],
+              [50,  60,  70,  80],
+              [90, 100, 110, 120]])
+
+# ---- Slicing ----
+print(a[0, 1])        # single element
+print(a[1])           # second row
+print(a[:, 2])        # third column
+print(a[0:2, 1:3])    # rows 0-1, columns 1-2
+print(a[::2, ::2])    # alternate rows and columns
+
+# ---- Masking ----
+mask = a &gt; 60
+print(mask)
+print(a[mask])             # elements greater than 60
+print(a[a % 20 == 0])      # elements divisible by 20</code></pre>
+<pre class="out"><code>20
+[50 60 70 80]
+[ 30  70 110]
+[[20 30]
+ [60 70]]
+[[ 10  30]
+ [ 90 110]]
+[[False False False False]
+ [False False  True  True]
+ [ True  True  True  True]]
+[ 70  80  90 100 110 120]
+[ 20  40  60  80 100 120]</code></pre></section>
+
+<footer><b>Kiran Mudaraddi · Python Programming · 1BPLC105B</b><br>IA-1 model answers for classroom learning and revision. Wording may be adapted in the exam, but keep the structure and marks distribution.</footer>
+</div></body></html>
