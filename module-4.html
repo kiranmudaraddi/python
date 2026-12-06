@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Python Programming Module 4: Modules, Scope & Object-Oriented Programming. Classroom notes, explanations, examples, outputs, revision and practice.">
+<title>Python Programming · Module 4 | Kiran Mudaraddi</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#17243a;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--accent-soft:#eff5ff;--code:#111827;--shadow:0 8px 26px rgba(20,40,75,.07);--green:#0f766e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}a{color:var(--accent);text-decoration:none}button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:30;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:11px max(16px,calc((100% - 1320px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;color:#1e3a5f;font-size:17px}.brand span{color:var(--accent)}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 12px;border-radius:9px;font-weight:700;font-size:13px}.btn:hover{border-color:#9db9e8;background:var(--accent-soft)}
+.hero{padding:clamp(36px,5vw,62px) max(20px,calc((100% - 1180px)/2));background:radial-gradient(circle at 88% 10%,#dceaff,transparent 30%),linear-gradient(120deg,#fff,#eef5ff);border-bottom:1px solid var(--line)}.tag{font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--accent)}h1{font-size:clamp(34px,5.2vw,58px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 15px;color:#142b4d}.hero p{max-width:790px;color:#52647d;font-size:17px;margin:0}.author{font-weight:750;margin-top:18px;color:#344966}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.pill{background:#fff;border:1px solid #dce6f4;padding:6px 11px;border-radius:99px;font-size:12px;color:#365477;font-weight:650}
+.module-layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;padding:26px clamp(14px,3vw,36px)}.module-nav{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow)}.module-nav strong{display:block;font-size:11px;letter-spacing:.12em;color:#52647d;margin:0 0 12px}.module-nav a{display:block;padding:7px 9px;border-radius:8px;color:#52647d;font-size:13px;line-height:1.45}.module-nav a:hover{background:var(--accent-soft);color:var(--accent)}main{min-width:0}.part{padding:28px 0 34px;border-bottom:1px solid var(--line);scroll-margin-top:84px}.part h2{font-size:clamp(25px,3vw,32px);line-height:1.2;letter-spacing:-.025em;margin:7px 0 12px;color:#18365d}.muted{color:var(--muted)}.topic{display:grid;grid-template-columns:42px minmax(0,1fr);gap:15px;padding:22px 20px;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px rgba(20,40,75,.035);scroll-margin-top:88px}.num{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:850;font-size:13px}.topic h3{margin:1px 0 10px;font-size:20px;line-height:1.35;color:#1d3557}.topic p{margin:8px 0;color:#45566e}.panel{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px;margin:13px 0}table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf4ff;color:#244e73;font-weight:800}
+.code{margin:14px 0;background:var(--code);border-radius:12px;overflow:hidden;box-shadow:0 7px 18px rgba(10,20,40,.12)}.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 13px;background:#0b1220;color:#cbd5e1;font-size:12px;font-weight:800}.copy{border:1px solid #46566d;background:#1b2a40;color:#f1f5f9;border-radius:7px;padding:5px 10px;font-size:12px}.code pre{margin:0;padding:16px;overflow:auto;color:#e5edf7;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.out{padding:11px 15px;border-top:1px solid #263244;background:#172235;color:#d5e2f2;font:13px/1.65 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.out b{display:block;color:#ffd343;font:800 10px system-ui;letter-spacing:.13em;margin-bottom:5px}.note{padding:13px 15px;border-left:4px solid #e0ad35;background:#fff8e5;border-radius:0 9px 9px 0;margin:13px 0;color:#654d17;font-size:14px}.practice details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:13px 16px}.practice summary{cursor:pointer;font-weight:800;color:#24446d}.practice details pre{background:var(--code);color:#e5e7eb;padding:13px;border-radius:9px;overflow:auto;font-size:12px}.quiz-q{padding:13px 0;border-bottom:1px solid var(--line)}.quiz-q label{display:block;padding:5px 8px;color:var(--muted);border-radius:7px}.quiz-q input{accent-color:var(--accent)}.quiz-btn{border:0;border-radius:9px;background:var(--accent);color:white;font-weight:800;padding:10px 15px;margin-top:14px}footer{background:#101827;color:#cbd5e1;padding:28px max(20px,calc((100% - 1180px)/2));font-size:13px}
+body.dark{--bg:#0c1422;--card:#152237;--text:#e7eef9;--muted:#a5b4c8;--line:#2a3a52;--accent:#80b8ff;--accent-soft:#1c3558;--code:#070d17;--shadow:0 8px 26px #0003}body.dark .top{background:#0c1422ed}body.dark .brand,body.dark h1,body.dark .part h2,body.dark .topic h3{color:#e2edff}body.dark .hero{background:radial-gradient(circle at 88% 10%,#1c3c62,transparent 30%),#111d30;border-color:var(--line)}body.dark .hero p,body.dark .author,body.dark .topic p{color:#b7c5d9}body.dark .pill{background:#152237;border-color:var(--line);color:#c6d8ef}body.dark th{background:#1b304c;color:#c7e3ff}body.dark .note{background:#332b15;color:#f6e4ac}body.dark .module-nav a{color:#afbdd1}
+@media(max-width:900px){.module-layout{grid-template-columns:1fr;gap:14px;padding:14px}.module-nav{position:relative;top:auto;max-height:none;display:flex;gap:5px;overflow-x:auto;white-space:nowrap;padding:9px}.module-nav strong{display:none}.module-nav a{flex:0 0 auto;padding:8px 10px}.hero{padding:38px 20px}.topic{padding:17px}.top{padding:10px 14px}}
+@media(max-width:560px){body{font-size:15px}.brand{font-size:14px}.top .btn{padding:7px 8px;font-size:11px}.hero h1{font-size:34px}.hero p{font-size:15px}.module-layout{padding:10px}.part h2{font-size:26px}.topic{grid-template-columns:1fr;gap:9px;padding:14px;margin:11px 0}.num{width:33px;height:33px}.topic h3{font-size:18px}.code pre{font-size:12px;padding:13px}.out{font-size:12px;padding:10px 12px}.panel{padding:8px}}
+</style></head><body>
+<div class="top"><a class="brand" href="index.html">Kiran Mudaraddi <span>· Python Learning Hub</span></a><div><a class="btn" href="module-3.html">← Previous module</a> <button class="btn" onclick="document.body.classList.toggle('dark')">☾ Theme</button></div></div>
+<header class="hero"><div class="tag">PYTHON PROGRAMMING · MODULE 4 · 8 HOURS</div><h1>Modules, Scope & Object-Oriented Programming</h1><p>Learn to organize Python programs into reusable modules, understand namespaces and object references, and build classes and objects with attributes and methods.</p><div class="author">Prepared by Prof. Kiran Mudaraddi · CSE</div><div class="pills"><span class="pill">8-hour syllabus</span><span class="pill">Concept explanations</span><span class="pill">Code examples &amp; outputs</span><span class="pill">Revision &amp; practice</span><a class="pill" href="module-5.html">Continue to next module →</a></div></header>
+<div class="module-layout"><aside class="module-nav"><strong>MODULE 4 · CONTENTS</strong><a href="#part-a">PART A · Modules, namespaces & scope</a><a href="#part-b">PART B · Mutability & aliasing</a><a href="#part-c">PART C · Classes & objects</a><a href="#revision">Quick revision</a><a href="#practice">Practical programs</a><a href="#quiz">MCQ self-test</a><a href="index.html">⌂ Course home</a><a href="module-5.html">Next module →</a></aside><main>
+<section class="part" id="part-a"><div class="tag">PART A</div><h2>Modules, Namespaces and Scope</h2><p class="muted">Python provides built-in modules and supports reusable modules written by programmers. Learn how names are created, imported, resolved and accessed.</p><article class="topic" id="random"><div class="num">01</div><div><h3>Random Numbers</h3><p>The <code>random</code> module generates pseudo-random values. Import it before use. Common functions include <code>random()</code>, <code>randint(a,b)</code>, <code>randrange()</code>, <code>choice()</code> and <code>shuffle()</code>.</p><p>import random
+print(random.randint(1, 6))
+print(random.choice(["red", "green", "blue"]))</p><div class="code"><div class="codehead">Generate random values<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>A random integer from 1 to 6, followed by one randomly selected colour.</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div><div class="note">Random output can change on every run. Use <code>random.seed(value)</code> when you need repeatable results for demonstration or testing.</div></div></article><article class="topic" id="time-module"><div class="num">02</div><div><h3>The time Module</h3><p>The <code>time</code> module provides functions related to system time and delays. <code>time()</code> returns seconds since the epoch, <code>ctime()</code> formats a timestamp and <code>sleep()</code> pauses execution.</p><p>import time
+print(time.ctime(0))
+print("Start")
+time.sleep(1)
+print("One second later")</p><div class="code"><div class="codehead">Use time functions<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>Thu Jan  1 00:00:00 1970 (format depends on platform/time zone)&lt;br&gt;Start&lt;br&gt;One second later</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div></div></article><article class="topic" id="math-module"><div class="num">03</div><div><h3>The math Module</h3><p>The <code>math</code> module supplies mathematical constants and functions such as <code>sqrt()</code>, <code>ceil()</code>, <code>floor()</code>, <code>factorial()</code>, <code>pow()</code>, <code>sin()</code> and <code>pi</code>.</p><p>import math
+print(math.sqrt(81))
+print(math.ceil(4.2))
+print(math.floor(4.8))
+print(round(math.pi, 3))</p><div class="code"><div class="codehead">Use mathematical functions<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>9.0&lt;br&gt;5&lt;br&gt;4&lt;br&gt;3.142</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div></div></article><article class="topic" id="own-modules"><div class="num">04</div><div><h3>Creating Your Own Modules</h3><p>A module is a Python file containing reusable variables, functions or classes. Save related code in a file and import it into another program. The module filename (without <code>.py</code>) becomes its module name.</p><p># calculator.py
+def add(a, b):
+    return a + b
+
+def multiply(a, b):
+    return a * b
+
+# main.py
+import calculator
+print(calculator.add(10, 5))
+print(calculator.multiply(10, 5))</p><div class="code"><div class="codehead">Create calculator.py<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>15&lt;br&gt;50</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div></div></article><article class="topic" id="namespaces-scope"><div class="num">05</div><div><h3>Namespaces, Scope and Lookup Rules</h3><p>A namespace maps names to objects. Python has local, enclosing, global and built-in namespaces. The LEGB lookup rule searches in this order: Local → Enclosing → Global → Built-in.</p><p>message = "global"
+
+def show():
+    message = "local"
+    print(message)
+
+show()
+print(message)</p><div class="code"><div class="codehead">Observe local and global scope<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>local&lt;br&gt;global</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div><p>Use <code>global</code> to rebind a module-level name inside a function. In nested functions, <code>nonlocal</code> rebinds a name in the nearest enclosing function scope.</p></div></article><article class="topic" id="attributes-dot"><div class="num">06</div><div><h3>Attributes and the Dot Operator</h3><p>An attribute is a value or callable associated with an object. The dot operator accesses attributes and methods using <code>object.attribute</code>. Examples include <code>math.pi</code>, <code>student.name</code> and <code>file.read</code>.</p><p>import math
+print(math.pi)
+print(math.sqrt(49))
+print("python".upper)</p><div class="code"><div class="codehead">Access module attributes<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>3.141592653589793&lt;br&gt;A bound method reference is displayed for upper; call it as 'python'.upper() to get PYTHON</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div></div></article><article class="topic" id="import-variants"><div class="num">07</div><div><h3>Three import Statement Variants</h3><p>Python supports multiple import styles. <code>import module</code> keeps the module namespace; <code>from module import name</code> imports selected names; <code>import module as alias</code> gives the module a shorter alias.</p><p>import math
+print(math.sqrt(25))
+
+from math import sqrt, pi
+print(sqrt(36), round(pi, 2))
+
+import math as m
+print(m.factorial(5))</p><div class="code"><div class="codehead">Compare import styles<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>5.0&lt;br&gt;6.0 3.14&lt;br&gt;120</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div><div class="note">Avoid <code>from module import *</code> in larger programs because it can introduce many names and cause naming conflicts.</div></div></article></section><section class="part" id="part-b"><div class="tag">PART B</div><h2>Mutable versus Immutable and Aliasing</h2><p class="muted">Variables refer to objects. Understanding whether an object can change in place helps explain assignment, function calls and shared references.</p><article class="topic" id="mutable-immutable"><div class="num">11</div><div><h3>Mutable versus Immutable Objects</h3><p>Mutable objects can be changed after creation; lists, dictionaries and sets are common examples. Immutable objects cannot be changed in place; integers, floats, strings and tuples are common examples.</p><p>numbers = [10, 20, 30]
+numbers[0] = 99
+print(numbers)
+
+word = "python"
+# word[0] = "P"  # TypeError: strings do not support item assignment
+word = "P" + word[1:]
+print(word)</p><div class="code"><div class="codehead">Compare list and string behaviour<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>[99, 20, 30]&lt;br&gt;Python</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div></div></article><article class="topic" id="aliasing"><div class="num">12</div><div><h3>Aliasing</h3><p>Aliasing occurs when two or more variables refer to the same object. A change made through one alias is visible through the other variable when the object is mutable.</p><p>first = [1, 2, 3]
+second = first
+second.append(4)
+print(first)
+print(first is second)</p><div class="code"><div class="codehead">Demonstrate aliasing<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>[1, 2, 3, 4]&lt;br&gt;True</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div><p>Assignment does not automatically create a copy. It creates another reference to the existing object.</p></div></article></section><section class="part" id="part-c"><div class="tag">PART C</div><h2>Object-Oriented Programming: Classes and Objects</h2><p class="muted">Object-oriented programming organizes data and behaviour together. A class defines a type; an object (instance) is a value created from that class.</p><article class="topic" id="classes-objects"><div class="num">21</div><div><h3>Classes and Objects — The Basics</h3><p>A <strong>class</strong> is a blueprint that defines attributes and methods. An <strong>object</strong> is an instance of a class. Define a class using the <code>class</code> keyword. The constructor method <code>__init__()</code> initializes a newly created instance.</p><p>class Student:
+    def __init__(self, name):
+        self.name = name
+
+s1 = Student("Anu")
+s2 = Student("Ravi")
+print(s1.name)
+print(s2.name)</p><div class="code"><div class="codehead">Define a simple class<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>Anu&lt;br&gt;Ravi</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div><p><code>self</code> refers to the current instance. It is written explicitly as the first parameter of ordinary instance methods.</p></div></article><article class="topic" id="attributes"><div class="num">22</div><div><h3>Attributes</h3><p>Attributes store the state of an object. Instance attributes are commonly created through <code>self</code> inside <code>__init__()</code>. Different instances can hold different attribute values.</p><p>class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+r = Rectangle(4, 6)
+print(r.width)
+print(r.height)</p><div class="code"><div class="codehead">Create and access attributes<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>4&lt;br&gt;6</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div></div></article><article class="topic" id="adding-methods"><div class="num">23</div><div><h3>Adding Methods to Our Class</h3><p>Methods are functions defined inside a class. An instance method receives the current object through <code>self</code> and can read or update its attributes.</p><p>class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+r = Rectangle(4, 6)
+print(r.area())</p><div class="code"><div class="codehead">Add a method<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>24</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div></div></article><article class="topic" id="instances-args"><div class="num">24</div><div><h3>Instances as Arguments and Parameters</h3><p>Objects can be passed to functions just like numbers, strings or lists. A function can read an object's attributes or call its methods. Passing an object passes a reference to that object.</p><p>class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+def display(student):
+    print(student.name, student.marks)
+
+s = Student("Asha", 92)
+display(s)</p><div class="code"><div class="codehead">Pass an instance to a function<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>Asha 92</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div></div></article><article class="topic" id="string-instance"><div class="num">25</div><div><h3>Converting an Instance to a String</h3><p>Define <code>__str__()</code> to provide a readable string representation for users. Python calls it when <code>str(object)</code> or <code>print(object)</code> is used. Return a string from this method.</p><p>class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+    def __str__(self):
+        return f"{self.name} scored {self.marks}"
+
+s = Student("Asha", 92)
+print(s)</p><div class="code"><div class="codehead">Implement __str__<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>Asha scored 92</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div></div></article><article class="topic" id="instances-return"><div class="num">26</div><div><h3>Instances as Return Values</h3><p>A function or method can create an object and return it. Returning instances is useful when a function calculates or constructs a result that has both data and behaviour.</p><p>class Point:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+def midpoint(p1, p2):
+    return Point((p1.x + p2.x) / 2,
+                 (p1.y + p2.y) / 2)
+
+p = midpoint(Point(0, 0), Point(4, 6))
+print(p.x, p.y)</p><div class="code"><div class="codehead">Return a new instance<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>2.0 3.0</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div></div></article></section>
+<section class="part" id="revision"><div class="tag">QUICK REVISION</div><h2>Module 4 · Important Questions</h2><ol><li>Name two functions in the random module and explain randint().</li><li>What does time.sleep() do? What is an epoch?</li><li>Differentiate ceil() and floor(). How do you access pi?</li><li>What is a user-defined module? Explain how one Python file can use another.</li><li>State the LEGB rule and distinguish local and global variables.</li><li>What is an attribute? Give two examples of dot-operator usage.</li><li>Write the three import variants with one example each.</li><li>Define mutable and immutable objects with two examples each.</li><li>What is aliasing? Explain with a list example.</li><li>Define class and object. What is the purpose of self?</li><li>What are instance attributes? How are they accessed?</li><li>What is a method? Why does an instance method use self?</li><li>How can an instance be passed as a function argument?</li><li>What is the purpose of __str__()?</li><li>Explain how a function can return an instance.</li></ol></section>
+<section class="part practice" id="practice"><div class="tag">PRACTICAL PROGRAMS</div><h2>Module 4 · Lab Practice</h2><p class="muted">Read the code, predict the output, and run it in Python. Expand each program to view the solution.</p><details open><summary>Dice roll</summary><pre><code>import random
+dice = random.randint(1, 6)
+print("Dice:", dice)</code></pre><p><strong>Expected output:</strong> Dice: a random integer from 1 to 6</p></details><details ><summary>Measure elapsed time</summary><pre><code>import time
+start = time.time()
+total = sum(range(1, 100001))
+end = time.time()
+print("Total:", total)
+print("Elapsed:", round(end - start, 4), "seconds")</code></pre><p><strong>Expected output:</strong> Total: 5000050000; elapsed time varies</p></details><details ><summary>Area of a circle</summary><pre><code>import math
+radius = 5
+area = math.pi * radius ** 2
+print("Area:", round(area, 2))</code></pre><p><strong>Expected output:</strong> Area: 78.54</p></details><details ><summary>Create a greeting module</summary><pre><code># greetings.py
+def greet(name):
+    return "Hello, " + name
+
+# main.py
+import greetings
+print(greetings.greet("Sam"))</code></pre><p><strong>Expected output:</strong> Hello, Sam</p></details><details ><summary>Local and global variables</summary><pre><code>count = 10
+
+def display():
+    count = 5
+    print("Inside:", count)
+
+display()
+print("Outside:", count)</code></pre><p><strong>Expected output:</strong> Inside: 5; Outside: 10</p></details><details ><summary>Use import variants</summary><pre><code>import math
+from math import sqrt
+import math as m
+
+print(math.ceil(2.1))
+print(sqrt(64))
+print(m.floor(7.9))</code></pre><p><strong>Expected output:</strong> 3; 8.0; 7</p></details><details open><summary>Modify a mutable list</summary><pre><code>values = [1, 2, 3]
+values.append(4)
+values[0] = 100
+print(values)</code></pre><p><strong>Expected output:</strong> [100, 2, 3, 4]</p></details><details ><summary>Aliasing with a dictionary</summary><pre><code>a = {"score": 80}
+b = a
+b["score"] = 95
+print(a)</code></pre><p><strong>Expected output:</strong> {'score': 95}</p></details><details open><summary>Create a Book class</summary><pre><code>class Book:
+    def __init__(self, title):
+        self.title = title
+
+book = Book("Python Basics")
+print(book.title)</code></pre><p><strong>Expected output:</strong> Python Basics</p></details><details ><summary>Student attributes</summary><pre><code>class Student:
+    def __init__(self, name, usn):
+        self.name = name
+        self.usn = usn
+
+s = Student("Meena", "BIT001")
+print(s.name, s.usn)</code></pre><p><strong>Expected output:</strong> Meena BIT001</p></details><details ><summary>Circle methods</summary><pre><code>class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14159 * self.radius ** 2
+
+c = Circle(2)
+print(round(c.area(), 2))</code></pre><p><strong>Expected output:</strong> 12.57</p></details><details ><summary>Find the topper</summary><pre><code>class Student:
+    def __init__(self, name, marks):
+        self.name, self.marks = name, marks
+
+def topper(a, b):
+    return a if a.marks > b.marks else b
+
+x = Student("A", 80)
+y = Student("B", 95)
+print(topper(x, y).name)</code></pre><p><strong>Expected output:</strong> B</p></details><details ><summary>Product string representation</summary><pre><code>class Product:
+    def __init__(self, name, price):
+        self.name, self.price = name, price
+    def __str__(self):
+        return f"{self.name}: Rs.{self.price}"
+
+print(Product("Pen", 10))</code></pre><p><strong>Expected output:</strong> Pen: Rs.10</p></details><details ><summary>Create a full-name instance</summary><pre><code>class Person:
+    def __init__(self, first, last):
+        self.first, self.last = first, last
+
+def make_person():
+    return Person("Kiran", "Mudaraddi")
+
+p = make_person()
+print(p.first, p.last)</code></pre><p><strong>Expected output:</strong> Kiran Mudaraddi</p></details></section>
+<section class="part" id="quiz"><div class="tag">SELF ASSESSMENT</div><h2>Module 4 · MCQ Practice Quiz</h2><p class="muted">Select one answer for each question, then submit to check your score.</p><div id="quizbox"></div></section>
+</main></div><footer><strong>Prof. Kiran Mudaraddi · Python Programming · Module 4</strong><br>Interactive classroom notes for self-study, revision and laboratory preparation.</footer>
+<script>
+function copyCode(button){const text=button.closest('.code').querySelector('pre').innerText;navigator.clipboard.writeText(text).then(()=>{const old=button.textContent;button.textContent='Copied!';setTimeout(()=>button.textContent=old,1200)});}
+const questions=[{"q":"Which function returns a random integer including both endpoints?","o":["random()","randint()","choice()","shuffle()"],"a":1},{"q":"Which function pauses program execution?","o":["time()","ctime()","sleep()","clocktime()"],"a":2},{"q":"Which math function returns the smallest integer greater than or equal to a number?","o":["floor()","ceil()","sqrt()","factorial()"],"a":1},{"q":"A user-defined Python module is usually saved with which extension?","o":[".java",".py",".html",".txt"],"a":1},{"q":"What is the correct Python name lookup order?","o":["GELB","LEGB","LBGE","ELGB"],"a":1},{"q":"Which expression accesses the sqrt function in the math module?","o":["math->sqrt","math.sqrt","math:sqrt","sqrt.math"],"a":1},{"q":"Which import statement creates an alias?","o":["from math import pi","import math as m","import math","use math"],"a":1},{"q":"Which of the following is immutable?","o":["list","dict","set","str"],"a":3},{"q":"After b = a, if a is a list, what is usually true?","o":["b is a separate copy","a is b","b is immutable","a is deleted"],"a":1},{"q":"Which keyword is used to define a class?","o":["object","define","class","new"],"a":2},{"q":"How do you normally access an instance attribute named age?","o":["age.student","student->age","student.age","student(age)"],"a":2},{"q":"A function defined inside a class is called a:","o":["module","method","namespace","package"],"a":1},{"q":"An object passed to a function is received by:","o":["a parameter","a module","an import","a keyword"],"a":0},{"q":"Which special method controls the readable string from print(obj)?","o":["__init__","__str__","__len__","__call__"],"a":1},{"q":"A Python function can return:","o":["only numbers","only strings","an object instance","no objects"],"a":2}];
+let answers={};function renderQuiz(){const box=document.getElementById('quizbox');box.innerHTML='';questions.forEach((q,i)=>{const d=document.createElement('div');d.className='quiz-q';const strong=document.createElement('strong');strong.textContent=(i+1)+'. '+q.q;d.appendChild(strong);q.o.forEach((o,j)=>{const l=document.createElement('label');const input=document.createElement('input');input.type='radio';input.name='q'+i;input.checked=answers[i]===j;input.addEventListener('change',()=>answers[i]=j);l.appendChild(input);l.append(' '+String.fromCharCode(65+j)+'. '+o);d.appendChild(l)});box.appendChild(d)});const b=document.createElement('button');b.className='quiz-btn';b.textContent='Submit quiz';b.onclick=()=>{if(Object.keys(answers).length!==questions.length){alert('Please answer every question.');return}const score=questions.filter((q,i)=>answers[i]===q.a).length;document.getElementById('quiz-result')?.remove();const r=document.createElement('h3');r.id='quiz-result';r.textContent='Your score: '+score+' / '+questions.length;box.appendChild(r)};box.appendChild(b);const reset=document.createElement('button');reset.className='btn';reset.style.marginLeft='8px';reset.textContent='Reset';reset.onclick=()=>{answers={};renderQuiz()};box.appendChild(reset)}renderQuiz();
+</script></body></html>
