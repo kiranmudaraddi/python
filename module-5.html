@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Python Programming Module 5: Objects, Inheritance & Exceptions. Classroom notes, explanations, examples, outputs, revision and practice.">
+<title>Python Programming · Module 5 | Kiran Mudaraddi</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#17243a;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--accent-soft:#eff5ff;--code:#111827;--shadow:0 8px 26px rgba(20,40,75,.07);--green:#0f766e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}a{color:var(--accent);text-decoration:none}button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:30;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:11px max(16px,calc((100% - 1320px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;color:#1e3a5f;font-size:17px}.brand span{color:var(--accent)}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 12px;border-radius:9px;font-weight:700;font-size:13px}.btn:hover{border-color:#9db9e8;background:var(--accent-soft)}
+.hero{padding:clamp(36px,5vw,62px) max(20px,calc((100% - 1180px)/2));background:radial-gradient(circle at 88% 10%,#dceaff,transparent 30%),linear-gradient(120deg,#fff,#eef5ff);border-bottom:1px solid var(--line)}.tag{font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--accent)}h1{font-size:clamp(34px,5.2vw,58px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 15px;color:#142b4d}.hero p{max-width:790px;color:#52647d;font-size:17px;margin:0}.author{font-weight:750;margin-top:18px;color:#344966}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.pill{background:#fff;border:1px solid #dce6f4;padding:6px 11px;border-radius:99px;font-size:12px;color:#365477;font-weight:650}
+.module-layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;padding:26px clamp(14px,3vw,36px)}.module-nav{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow)}.module-nav strong{display:block;font-size:11px;letter-spacing:.12em;color:#52647d;margin:0 0 12px}.module-nav a{display:block;padding:7px 9px;border-radius:8px;color:#52647d;font-size:13px;line-height:1.45}.module-nav a:hover{background:var(--accent-soft);color:var(--accent)}main{min-width:0}.part{padding:28px 0 34px;border-bottom:1px solid var(--line);scroll-margin-top:84px}.part h2{font-size:clamp(25px,3vw,32px);line-height:1.2;letter-spacing:-.025em;margin:7px 0 12px;color:#18365d}.muted{color:var(--muted)}.topic{display:grid;grid-template-columns:42px minmax(0,1fr);gap:15px;padding:22px 20px;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px rgba(20,40,75,.035);scroll-margin-top:88px}.num{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:850;font-size:13px}.topic h3{margin:1px 0 10px;font-size:20px;line-height:1.35;color:#1d3557}.topic p{margin:8px 0;color:#45566e}.panel{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px;margin:13px 0}table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf4ff;color:#244e73;font-weight:800}
+.code{margin:14px 0;background:var(--code);border-radius:12px;overflow:hidden;box-shadow:0 7px 18px rgba(10,20,40,.12)}.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 13px;background:#0b1220;color:#cbd5e1;font-size:12px;font-weight:800}.copy{border:1px solid #46566d;background:#1b2a40;color:#f1f5f9;border-radius:7px;padding:5px 10px;font-size:12px}.code pre{margin:0;padding:16px;overflow:auto;color:#e5edf7;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.out{padding:11px 15px;border-top:1px solid #263244;background:#172235;color:#d5e2f2;font:13px/1.65 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.out b{display:block;color:#ffd343;font:800 10px system-ui;letter-spacing:.13em;margin-bottom:5px}.note{padding:13px 15px;border-left:4px solid #e0ad35;background:#fff8e5;border-radius:0 9px 9px 0;margin:13px 0;color:#654d17;font-size:14px}.practice details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:13px 16px}.practice summary{cursor:pointer;font-weight:800;color:#24446d}.practice details pre{background:var(--code);color:#e5e7eb;padding:13px;border-radius:9px;overflow:auto;font-size:12px}.quiz-q{padding:13px 0;border-bottom:1px solid var(--line)}.quiz-q label{display:block;padding:5px 8px;color:var(--muted);border-radius:7px}.quiz-q input{accent-color:var(--accent)}.quiz-btn{border:0;border-radius:9px;background:var(--accent);color:white;font-weight:800;padding:10px 15px;margin-top:14px}footer{background:#101827;color:#cbd5e1;padding:28px max(20px,calc((100% - 1180px)/2));font-size:13px}
+body.dark{--bg:#0c1422;--card:#152237;--text:#e7eef9;--muted:#a5b4c8;--line:#2a3a52;--accent:#80b8ff;--accent-soft:#1c3558;--code:#070d17;--shadow:0 8px 26px #0003}body.dark .top{background:#0c1422ed}body.dark .brand,body.dark h1,body.dark .part h2,body.dark .topic h3{color:#e2edff}body.dark .hero{background:radial-gradient(circle at 88% 10%,#1c3c62,transparent 30%),#111d30;border-color:var(--line)}body.dark .hero p,body.dark .author,body.dark .topic p{color:#b7c5d9}body.dark .pill{background:#152237;border-color:var(--line);color:#c6d8ef}body.dark th{background:#1b304c;color:#c7e3ff}body.dark .note{background:#332b15;color:#f6e4ac}body.dark .module-nav a{color:#afbdd1}
+@media(max-width:900px){.module-layout{grid-template-columns:1fr;gap:14px;padding:14px}.module-nav{position:relative;top:auto;max-height:none;display:flex;gap:5px;overflow-x:auto;white-space:nowrap;padding:9px}.module-nav strong{display:none}.module-nav a{flex:0 0 auto;padding:8px 10px}.hero{padding:38px 20px}.topic{padding:17px}.top{padding:10px 14px}}
+@media(max-width:560px){body{font-size:15px}.brand{font-size:14px}.top .btn{padding:7px 8px;font-size:11px}.hero h1{font-size:34px}.hero p{font-size:15px}.module-layout{padding:10px}.part h2{font-size:26px}.topic{grid-template-columns:1fr;gap:9px;padding:14px;margin:11px 0}.num{width:33px;height:33px}.topic h3{font-size:18px}.code pre{font-size:12px;padding:13px}.out{font-size:12px;padding:10px 12px}.panel{padding:8px}}
+</style></head><body>
+<div class="top"><a class="brand" href="index.html">Kiran Mudaraddi <span>· Python Learning Hub</span></a><div><a class="btn" href="module-4.html">← Previous module</a> <button class="btn" onclick="document.body.classList.toggle('dark')">☾ Theme</button></div></div>
+<header class="hero"><div class="tag">PYTHON PROGRAMMING · MODULE 5 · 8 HOURS</div><h1>Objects, Inheritance & Exceptions</h1><p>Understand object mutability, identity and copying, then apply inheritance, generalization, operator overloading, polymorphism and exception handling.</p><div class="author">Prepared by Prof. Kiran Mudaraddi · CSE</div><div class="pills"><span class="pill">8-hour syllabus</span><span class="pill">Concept explanations</span><span class="pill">Code examples &amp; outputs</span><span class="pill">Revision &amp; practice</span><a class="pill" href="index.html">Continue to next module →</a></div></header>
+<div class="module-layout"><aside class="module-nav"><strong>MODULE 5 · CONTENTS</strong><a href="#part-a">PART A · Objects, sameness & copying</a><a href="#part-b">PART B · Inheritance & polymorphism</a><a href="#part-c">PART C · Exceptions</a><a href="#revision">Quick revision</a><a href="#practice">Practical programs</a><a href="#quiz">MCQ self-test</a><a href="index.html">⌂ Course home</a><a href="index.html">Next module →</a></aside><main>
+<section class="part" id="part-a"><div class="tag">PART A</div><h2>Objects are Mutable, Sameness and Copying</h2><p class="muted">Explore how objects behave when passed around, how identity differs from equality, and how to make independent copies.</p><article class="topic" id="objects-mutable"><div class="num">01</div><div><h3>Objects are Mutable</h3><p>When a mutable object is passed to a function, the function receives a reference to the same object. Mutating that object inside the function can affect the caller's object. Reassigning the local parameter does not reassign the caller's variable.</p><p>def add_item(items):
+    items.append("Python")
+
+subjects = ["C", "Java"]
+add_item(subjects)
+print(subjects)</p><div class="code"><div class="codehead">Mutation through a function<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>['C', 'Java', 'Python']</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div><div class="note">Python uses object references for argument passing. Distinguish modifying the referenced object from rebinding a local parameter.</div></div></article><article class="topic" id="sameness"><div class="num">02</div><div><h3>Sameness: Equality versus Identity</h3><p>Equality (<code>==</code>) checks whether two objects have equal values. Identity (<code>is</code>) checks whether two references point to the exact same object. Two different lists can be equal without being identical.</p><p>a = [1, 2, 3]
+b = [1, 2, 3]
+c = a
+print(a == b)
+print(a is b)
+print(a is c)</p><div class="code"><div class="codehead">Compare == and is<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>True&lt;br&gt;False&lt;br&gt;True</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div></div></article><article class="topic" id="copying"><div class="num">03</div><div><h3>Copying Objects: Shallow and Deep Copy</h3><p>Assignment creates an alias, not a copy. A shallow copy creates a new outer object but keeps references to nested objects. A deep copy recursively copies nested objects. Use the <code>copy</code> module.</p><p>import copy
+original = [[1, 2], [3, 4]]
+shallow = copy.copy(original)
+deep = copy.deepcopy(original)
+
+original[0].append(99)
+print(shallow)
+print(deep)</p><div class="code"><div class="codehead">Shallow and deep copy<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>[[1, 2, 99], [3, 4]]&lt;br&gt;[[1, 2], [3, 4]]</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div><p>For a flat list, <code>items.copy()</code> or <code>items[:]</code> makes a shallow copy. Choose deep copying when nested mutable objects must also be independent.</p></div></article></section><section class="part" id="part-b"><div class="tag">PART B</div><h2>Inheritance and Polymorphism</h2><p class="muted">Inheritance allows a new class to reuse and specialize another class. Related ideas include pure functions, modifiers, generalization, operator overloading and polymorphism.</p><article class="topic" id="pure-functions"><div class="num">11</div><div><h3>Pure Functions</h3><p>A pure function returns a result based only on its inputs and does not produce observable side effects such as modifying global data, changing a list argument or performing I/O. Pure functions are easier to test and reason about.</p><p>def square(number):
+    return number * number
+
+print(square(5))
+print(square(5))</p><div class="code"><div class="codehead">Pure and impure functions<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>25&lt;br&gt;25</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div><p>A function that changes a global variable or mutates an input list is not pure.</p></div></article><article class="topic" id="modifiers"><div class="num">12</div><div><h3>Modifiers and Access Conventions</h3><p>Python does not enforce Java-style public, protected and private access modifiers. By convention, a normal name is public, a single leading underscore (for example <code>_balance</code>) signals internal use, and a double leading underscore triggers name mangling (for example <code>__pin</code>).</p><p>class Account:
+    def __init__(self):
+        self.owner = "Asha"
+        self._branch = "Ballari"
+        self.__pin = 1234
+
+a = Account()
+print(a.owner)
+print(a._branch)
+print(a._Account__pin)  # name-mangled form</p><div class="code"><div class="codehead">Name mangling example<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>Asha&lt;br&gt;Ballari&lt;br&gt;1234</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div><div class="note">A leading underscore is a convention, not a security boundary. Name mangling mainly helps avoid accidental name clashes in subclasses.</div></div></article><article class="topic" id="generalization"><div class="num">13</div><div><h3>Generalization and Inheritance</h3><p>Generalization identifies common attributes and methods among related classes and moves them into a common parent (base) class. A child (derived) class inherits those features and can add or specialize behaviour. Python uses parentheses to specify a base class.</p><p>class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def eat(self):
+        print(self.name, "is eating")
+
+class Dog(Animal):
+    def bark(self):
+        print(self.name, "says Woof!")
+
+d = Dog("Bruno")
+d.eat()
+d.bark()</p><div class="code"><div class="codehead">Create a base class and subclass<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>Bruno is eating&lt;br&gt;Bruno says Woof!</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div><p>Use <code>super()</code> to call a method from the parent class, often to initialize inherited attributes.</p></div></article><article class="topic" id="overriding"><div class="num">14</div><div><h3>Method Overriding</h3><p>A subclass can define a method with the same name as a method in its parent class. The subclass implementation is used for instances of the subclass. This is called method overriding and supports specialized behaviour.</p><p>class Animal:
+    def sound(self):
+        print("Some sound")
+
+class Cat(Animal):
+    def sound(self):
+        print("Meow")
+
+Animal().sound()
+Cat().sound()</p><div class="code"><div class="codehead">Override a parent method<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>Some sound&lt;br&gt;Meow</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div></div></article><article class="topic" id="operator-overloading"><div class="num">15</div><div><h3>Operator Overloading</h3><p>Operator overloading defines how operators behave for user-defined objects through special methods (also called magic or dunder methods). Examples include <code>__add__()</code> for <code>+</code>, <code>__lt__()</code> for <code>&lt;</code> and <code>__str__()</code> for readable conversion.</p><p>class Point:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+    def __add__(self, other):
+        return Point(self.x + other.x,
+                     self.y + other.y)
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+p1 = Point(2, 3)
+p2 = Point(4, 5)
+print(p1 + p2)</p><div class="code"><div class="codehead">Overload the + operator<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>(6, 8)</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div><p>Operator overloading makes user-defined objects work naturally with Python operators.</p></div></article><article class="topic" id="polymorphism"><div class="num">16</div><div><h3>Polymorphism</h3><p>Polymorphism means “many forms”. Different classes can provide methods with the same name, and the same function call can work with objects of different types. Python commonly uses duck typing: if an object supports the required operation, it can be used.</p><p>class Dog:
+    def speak(self):
+        return "Woof"
+
+class Cat:
+    def speak(self):
+        return "Meow"
+
+def make_sound(animal):
+    print(animal.speak())
+
+make_sound(Dog())
+make_sound(Cat())</p><div class="code"><div class="codehead">Same method name, different behaviour<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>Woof&lt;br&gt;Meow</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div></div></article></section><section class="part" id="part-c"><div class="tag">PART C</div><h2>Exception Handling</h2><p class="muted">Exceptions are runtime errors or unusual conditions that interrupt normal program flow. Python provides try, except, else and finally blocks, and lets programmers raise their own exceptions.</p><article class="topic" id="catching-exceptions"><div class="num">21</div><div><h3>Catching Exceptions</h3><p>Place statements that may fail inside a <code>try</code> block. An <code>except</code> block handles a matching exception. Catch specific exception types rather than using a broad catch-all. An optional <code>else</code> block runs when no exception occurs; <code>finally</code> runs whether or not an exception occurs.</p><p>try:
+    number = int(input("Enter an integer: "))
+    result = 100 / number
+except ValueError:
+    print("Please enter a valid integer.")
+except ZeroDivisionError:
+    print("Number cannot be zero.")
+else:
+    print("Result:", result)
+finally:
+    print("Program completed.")</p><div class="code"><div class="codehead">Handle invalid input and division by zero<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>For input 0:&lt;br&gt;Number cannot be zero.&lt;br&gt;Program completed.</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div><p>Common exceptions include <code>ValueError</code>, <code>TypeError</code>, <code>IndexError</code>, <code>KeyError</code>, <code>NameError</code> and <code>ZeroDivisionError</code>.</p></div></article><article class="topic" id="raising-exceptions"><div class="num">22</div><div><h3>Raising Your Own Exceptions</h3><p>Use the <code>raise</code> statement to signal that a condition is invalid. You can raise built-in exceptions such as <code>ValueError</code> or define a custom exception by creating a class derived from <code>Exception</code>.</p><p>def validate_marks(marks):
+    if not 0 <= marks <= 100:
+        raise ValueError("Marks must be between 0 and 100")
+    return "Valid marks"
+
+try:
+    print(validate_marks(120))
+except ValueError as error:
+    print("Error:", error)</p><div class="code"><div class="codehead">Validate marks using raise<button class="copy" onclick="copyCode(this)">Copy</button></div><pre><code>Error: Marks must be between 0 and 100</code></pre><div class="out"><b>EXPECTED OUTPUT</b>undefined</div></div><p>Use meaningful exception messages so that the caller understands what went wrong.</p></div></article></section>
+<section class="part" id="revision"><div class="tag">QUICK REVISION</div><h2>Module 5 · Important Questions</h2><ol><li>Explain how a function can modify a mutable argument.</li><li>Differentiate equality (==) and identity (is).</li><li>Differentiate aliasing, shallow copy and deep copy.</li><li>Define a pure function and list its two main properties.</li><li>Explain public, single-underscore and double-underscore naming conventions in Python.</li><li>What is generalization? Explain base class and derived class.</li><li>What is method overriding? Give an example.</li><li>What is operator overloading? Name two special methods.</li><li>Define polymorphism and explain duck typing.</li><li>Explain try, except, else and finally with their execution rules.</li><li>How do you raise an exception? How can you define a custom exception?</li></ol></section>
+<section class="part practice" id="practice"><div class="tag">PRACTICAL PROGRAMS</div><h2>Module 5 · Lab Practice</h2><p class="muted">Read the code, predict the output, and run it in Python. Expand each program to view the solution.</p><details open><summary>Update a dictionary in a function</summary><pre><code>def update_marks(record):
+    record["Python"] = 95
+
+marks = {"Python": 80}
+update_marks(marks)
+print(marks)</code></pre><p><strong>Expected output:</strong> {'Python': 95}</p></details><details ><summary>Check object identity</summary><pre><code>x = {"a": 1}
+y = x
+z = {"a": 1}
+print(x == z)
+print(x is y)
+print(x is z)</code></pre><p><strong>Expected output:</strong> True; True; False</p></details><details ><summary>Copy a list</summary><pre><code>import copy
+a = [10, 20, 30]
+b = a.copy()
+b.append(40)
+print(a)
+print(b)</code></pre><p><strong>Expected output:</strong> [10, 20, 30]; [10, 20, 30, 40]</p></details><details open><summary>Pure temperature conversion</summary><pre><code>def celsius_to_fahrenheit(c):
+    return (c * 9 / 5) + 32
+
+print(celsius_to_fahrenheit(0))
+print(celsius_to_fahrenheit(100))</code></pre><p><strong>Expected output:</strong> 32.0; 212.0</p></details><details ><summary>Encapsulation convention</summary><pre><code>class Bank:
+    def __init__(self, balance):
+        self._balance = balance
+    def deposit(self, amount):
+        if amount > 0:
+            self._balance += amount
+    def get_balance(self):
+        return self._balance
+
+b = Bank(100)
+b.deposit(50)
+print(b.get_balance())</code></pre><p><strong>Expected output:</strong> 150</p></details><details ><summary>Employee inheritance</summary><pre><code>class Employee:
+    def __init__(self, name):
+        self.name = name
+    def show(self):
+        print("Employee:", self.name)
+
+class Faculty(Employee):
+    def teach(self):
+        print(self.name, "teaches Python")
+
+f = Faculty("Kiran")
+f.show()
+f.teach()</code></pre><p><strong>Expected output:</strong> Employee: Kiran; Kiran teaches Python</p></details><details ><summary>Override a display method</summary><pre><code>class Shape:
+    def describe(self):
+        print("A shape")
+
+class Circle(Shape):
+    def describe(self):
+        print("A circle")
+
+Circle().describe()</code></pre><p><strong>Expected output:</strong> A circle</p></details><details ><summary>Add two distances</summary><pre><code>class Distance:
+    def __init__(self, metres):
+        self.metres = metres
+    def __add__(self, other):
+        return Distance(self.metres + other.metres)
+
+total = Distance(120) + Distance(80)
+print(total.metres)</code></pre><p><strong>Expected output:</strong> 200</p></details><details ><summary>Polymorphic shapes</summary><pre><code>class Square:
+    def area(self):
+        return 4 * 4
+
+class Circle:
+    def area(self):
+        return 3.14 * 2 * 2
+
+for shape in (Square(), Circle()):
+    print(round(shape.area(), 2))</code></pre><p><strong>Expected output:</strong> 16; 12.56</p></details><details open><summary>Handle an invalid list index</summary><pre><code>values = [10, 20, 30]
+try:
+    print(values[5])
+except IndexError:
+    print("Index is outside the list.")</code></pre><p><strong>Expected output:</strong> Index is outside the list.</p></details><details ><summary>Create a custom exception</summary><pre><code>class InsufficientBalanceError(Exception):
+    pass
+
+def withdraw(balance, amount):
+    if amount > balance:
+        raise InsufficientBalanceError("Insufficient balance")
+    return balance - amount
+
+try:
+    print(withdraw(500, 700))
+except InsufficientBalanceError as error:
+    print(error)</code></pre><p><strong>Expected output:</strong> Insufficient balance</p></details></section>
+<section class="part" id="quiz"><div class="tag">SELF ASSESSMENT</div><h2>Module 5 · MCQ Practice Quiz</h2><p class="muted">Select one answer for each question, then submit to check your score.</p><div id="quizbox"></div></section>
+</main></div><footer><strong>Prof. Kiran Mudaraddi · Python Programming · Module 5</strong><br>Interactive classroom notes for self-study, revision and laboratory preparation.</footer>
+<script>
+function copyCode(button){const text=button.closest('.code').querySelector('pre').innerText;navigator.clipboard.writeText(text).then(()=>{const old=button.textContent;button.textContent='Copied!';setTimeout(()=>button.textContent=old,1200)});}
+const questions=[{"q":"Appending to a list parameter inside a function generally:","o":["changes the same list","creates a new list automatically","is prohibited","changes only an integer"],"a":0},{"q":"Which operator checks whether two references point to the same object?","o":["==","is","in","!="],"a":1},{"q":"Which function recursively copies nested objects?","o":["copy.copy()","copy.deepcopy()","list() only","alias()"],"a":1},{"q":"A pure function should:","o":["modify global state","depend only on inputs and avoid side effects","print instead of return","change its arguments"],"a":1},{"q":"A single leading underscore in _value usually indicates:","o":["strict private access","internal-use convention","a syntax error","a class method"],"a":1},{"q":"The class whose features are inherited is called:","o":["derived class","base class","instance","module"],"a":1},{"q":"When a subclass provides its own version of an inherited method, it is called:","o":["overloading","overriding","aliasing","copying"],"a":1},{"q":"Which special method supports the + operator?","o":["__plus__()","__add__()","__sum__()","__join__()"],"a":1},{"q":"Polymorphism allows:","o":["only one class to exist","same interface with different implementations","variables to become constants","modules to be deleted"],"a":1},{"q":"Which block executes when a matching exception occurs?","o":["try","except","else","class"],"a":1},{"q":"Which keyword explicitly raises an exception?","o":["throw","error","raise","except"],"a":2}];
+let answers={};function renderQuiz(){const box=document.getElementById('quizbox');box.innerHTML='';questions.forEach((q,i)=>{const d=document.createElement('div');d.className='quiz-q';const strong=document.createElement('strong');strong.textContent=(i+1)+'. '+q.q;d.appendChild(strong);q.o.forEach((o,j)=>{const l=document.createElement('label');const input=document.createElement('input');input.type='radio';input.name='q'+i;input.checked=answers[i]===j;input.addEventListener('change',()=>answers[i]=j);l.appendChild(input);l.append(' '+String.fromCharCode(65+j)+'. '+o);d.appendChild(l)});box.appendChild(d)});const b=document.createElement('button');b.className='quiz-btn';b.textContent='Submit quiz';b.onclick=()=>{if(Object.keys(answers).length!==questions.length){alert('Please answer every question.');return}const score=questions.filter((q,i)=>answers[i]===q.a).length;document.getElementById('quiz-result')?.remove();const r=document.createElement('h3');r.id='quiz-result';r.textContent='Your score: '+score+' / '+questions.length;box.appendChild(r)};box.appendChild(b);const reset=document.createElement('button');reset.className='btn';reset.style.marginLeft='8px';reset.textContent='Reset';reset.onclick=()=>{answers={};renderQuiz()};box.appendChild(reset)}renderQuiz();
+</script></body></html>
